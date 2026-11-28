@@ -13,468 +13,467 @@
 @theme {
   --font-sans: "Figtree", sans-serif;
   --color-brand: #00687c;
-  --color-accent: #d4a437;
+  --color-gold: #d9a722;
   --color-ink: #0f1720;
 }
 
 @layer components {
-
-/* Image placeholder: replace with real <img> or background-image */
-.ph {
-  background:
-    linear-gradient(135deg, rgba(0, 104, 124, 0), rgba(0, 0, 0, 0.35)),
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.05) 0 12px,
-      transparent 12px 24px
-    ),
-    var(--c, #1d4f73);
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.reveal {
-  opacity: 0;
-  translate: 0 40px; /* به‌جای transform، تا با scale-y-200 تداخل نکند */
-  transition:
-    opacity 0.8s ease,
-    translate 0.8s ease;
-  transition-delay: var(--d, 0s);
-}
-.reveal.in {
-  opacity: 1;
-  translate: 0 0;
-}
-@media (prefers-reduced-motion: reduce) {
+  /* Image placeholder: replace with real <img> or background-image */
+  .ph {
+    background:
+      linear-gradient(135deg, rgba(0, 104, 124, 0), rgba(0, 0, 0, 0.35)),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.05) 0 12px,
+        transparent 12px 24px
+      ),
+      var(--c, #1d4f73);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
   .reveal {
+    opacity: 0;
+    translate: 0 40px; /* به‌جای transform، تا با scale-y-200 تداخل نکند */
+    transition:
+      opacity 0.8s ease,
+      translate 0.8s ease;
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in {
     opacity: 1;
-    translate: none;
-    transition: none;
+    translate: 0 0;
   }
-}
-.link-u {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
-    no-repeat;
-  transition: background-size 0.35s;
-}
-.link-u:hover {
-  background-size: 100% 2px;
-}
-
-/* Mega menu: opens on CLICK only (class .open set by JS) */
-.mega {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(12px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    visibility 0.3s;
-}
-.nav-item.open > .mega {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-
-/* Menu: slow gold underline on hover (top-level items only) */
-.menu-link {
-  position: relative;
-  display: inline-block;
-}
-.menu-link::after {
-  content: "";
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: -1rem;
-  height: 2px;
-  background: #d4a437;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-@media (hover: hover) {
-  .menu-link:hover::after {
-    transform: scaleX(1);
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
   }
-}
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+      no-repeat;
+    transition: background-size 0.35s;
+  }
+  .link-u:hover {
+    background-size: 100% 2px;
+  }
 
-/* Hero: transparent words (video visible through the letters) */
-.hero-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px #fff;
-  paint-order: stroke fill;
-}
-@media (min-width: 1024px) {
+  /* Mega menu: opens on CLICK only (class .open set by JS) */
+  .mega {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+  .nav-item.open > .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  /* Menu: slow gold underline on hover (top-level items only) */
+  .menu-link {
+    position: relative;
+    display: inline-block;
+  }
+  .menu-link::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: -1rem;
+    height: 2px;
+    background: #d4a437;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .menu-link:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Hero: transparent words (video visible through the letters) */
   .hero-outline {
-    -webkit-text-stroke-width: 3px;
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+    paint-order: stroke fill;
   }
-}
+  @media (min-width: 1024px) {
+    .hero-outline {
+      -webkit-text-stroke-width: 3px;
+    }
+  }
 
-/* Header: solid WHITE bar once the page is scrolled (it shows when you scroll back up) */
-#header::before {
-  content: "";
-  position: absolute;
-  left: 1.5rem;
-  right: 1.5rem;
-  top: 0;
-  bottom: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: #ffffff;
-  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-#header.is-solid::before {
-  opacity: 1;
-}
-#header.is-solid {
-  color: #0f1720;
-} /* menu text turns dark on the white bar */
+  /* Header: solid WHITE bar once the page is scrolled (it shows when you scroll back up) */
+  #header::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    top: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  #header.is-solid::before {
+    opacity: 1;
+  }
+  #header.is-solid {
+    color: #0f1720;
+  } /* menu text turns dark on the white bar */
 
-/* Intro: thin gold vertical line under the section title; it keeps drawing downward and wiping out */
-.scroll-line {
-  --line-len: 1cm;
-  position: relative;
-  width: 5px;
-  height: var(--line-len);
-  background: rgba(212, 164, 55, 0.3);
-  overflow: hidden;
-}
-.scroll-line i {
-  position: absolute;
-  inset: 0;
-  background: #d4a437;
-  transform-origin: top;
-  animation: line-flow 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes line-flow {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
+  /* Intro: thin gold vertical line under the section title; it keeps drawing downward and wiping out */
+  .scroll-line {
+    --line-len: 1cm;
+    position: relative;
+    width: 5px;
+    height: var(--line-len);
+    background: rgba(212, 164, 55, 0.3);
+    overflow: hidden;
   }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-  50.01% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
   .scroll-line i {
-    animation: none;
+    position: absolute;
+    inset: 0;
+    background: #d4a437;
+    transform-origin: top;
+    animation: line-flow 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
-}
+  @keyframes line-flow {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    50.01% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-line i {
+      animation: none;
+    }
+  }
 
-.card-img {
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.card:hover .card-img {
-  transform: scale(1.08);
-}
-.card .arrow {
-  transition: transform 0.3s;
-  display: inline-block;
-}
-.card:hover .arrow {
-  transform: translateX(8px);
-}
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
+  .card-img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  50% {
-    transform: translateY(10px);
+  .card:hover .card-img {
+    transform: scale(1.08);
   }
-}
-.bob {
-  animation: bob 1.8s ease-in-out infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
+  .card .arrow {
+    transition: transform 0.3s;
+    display: inline-block;
   }
-}
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee,
+  .card:hover .arrow {
+    transform: translateX(8px);
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
   .bob {
-    animation: none;
+    animation: bob 1.8s ease-in-out infinite;
   }
-}
-/* hero-word */
-.hero-word {
-  color: rgba(255, 255, 255, 0.25);
-  transform: scale(0.85);
-  transition:
-    color 0.3s ease,
-    transform 0.3s ease;
-  flex-shrink: 0;
-  margin: 0 25px;
-}
-.hero-word.active {
-  color: #946f13;
-  transform: scale(1);
-}
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee,
+    .bob {
+      animation: none;
+    }
+  }
+  /* hero-word */
+  .hero-word {
+    color: rgba(255, 255, 255, 0.25);
+    transform: scale(0.85);
+    transition:
+      color 0.3s ease,
+      transform 0.3s ease;
+    flex-shrink: 0;
+    margin: 0 25px;
+  }
+  .hero-word.active {
+    color: #946f13;
+    transform: scale(1);
+  }
 
-/* قبل از ورود، اسلایدها دیده نشوند */
-#solutions:not(.in) #track > * {
-  opacity: 0;
-}
-
-#solutions.in #track > * {
-  animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 0.07s);
-}
-
-@keyframes slideFromLeft {
-  from {
+  /* قبل از ورود، اسلایدها دیده نشوند */
+  #solutions:not(.in) #track > * {
     opacity: 0;
-    translate: -40vw 0;
-    scale: 0.7;
   }
-}
-/* فقط from تعریف شده تا مقصد، همان استایل واقعی اسلاید باشد */
-@keyframes slideFromLeft {
-  from {
-    opacity: 0;
-    translate: -70vw 0;
-  }
-}
 
-/* قبلی: #solutions { --g: 40px; } و media مربوطه */
-#solutions {
-  --g: 40px;
-  --sw: 50vw;
-} /* --sw = عرض اسلاید */
-@media (max-width: 1024px) {
+  #solutions.in #track > * {
+    animation: slideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 0.07s);
+  }
+
+  @keyframes slideFromLeft {
+    from {
+      opacity: 0;
+      translate: -40vw 0;
+      scale: 0.7;
+    }
+  }
+  /* فقط from تعریف شده تا مقصد، همان استایل واقعی اسلاید باشد */
+  @keyframes slideFromLeft {
+    from {
+      opacity: 0;
+      translate: -70vw 0;
+    }
+  }
+
+  /* قبلی: #solutions { --g: 40px; } و media مربوطه */
   #solutions {
-    --g: 20px;
-    --sw: 95vw;
+    --g: 40px;
+    --sw: 50vw;
+  } /* --sw = عرض اسلاید */
+  @media (max-width: 1024px) {
+    #solutions {
+      --g: 20px;
+      --sw: 95vw;
+    }
   }
-}
 
-/* اسلاید */
-.sol-slide {
-  display: block;
-  flex: 0 0 auto;
-  width: var(--sw);
-}
-.sol-img {
-  height: 50vh;
-  overflow: hidden;
-}
-@media (max-width: 1024px) {
+  /* اسلاید */
+  .sol-slide {
+    display: block;
+    flex: 0 0 auto;
+    width: var(--sw);
+  }
   .sol-img {
     height: 50vh;
+    overflow: hidden;
   }
-}
-.sol-in {
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-  background-position: center;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.sol-slide:hover .sol-in {
-  transform: scale(1.08);
-} /* زوم عکس با هاور */
-@media (hover: hover) {
-  #track .sol-slide {
-    cursor: none;
+  @media (max-width: 1024px) {
+    .sol-img {
+      height: 50vh;
+    }
   }
-}
+  .sol-in {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sol-slide:hover .sol-in {
+    transform: scale(1.08);
+  } /* زوم عکس با هاور */
+  @media (hover: hover) {
+    #track .sol-slide {
+      cursor: none;
+    }
+  }
 
-/* بک‌گراند: عکس اسلاید فعال با اوپسیتی خیلی کم */
-.sol-bg {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  background-size: cover;
-  background-position: center;
-}
+  /* بک‌گراند: عکس اسلاید فعال با اوپسیتی خیلی کم */
+  .sol-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-size: cover;
+    background-position: center;
+  }
 
-/* نوار پیشرفت */
-#rail {
-  position: relative;
-  width: 400px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.253);
-  cursor: pointer;
-}
-#rail::before {
-  content: "";
-  position: absolute;
-  inset: -12px 0;
-} /* ناحیه کلیک بزرگ‌تر */
-#thumb {
-  position: absolute;
-  top: -2px;
-  height: 6px;
-  background: #d4a437;
-  border-radius: 3px;
-}
+  /* نوار پیشرفت */
+  #rail {
+    position: relative;
+    width: 400px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.253);
+    cursor: pointer;
+  }
+  #rail::before {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  } /* ناحیه کلیک بزرگ‌تر */
+  #thumb {
+    position: absolute;
+    top: -2px;
+    height: 6px;
+    background: #d4a437;
+    border-radius: 3px;
+  }
 
-/* موس سفارشی */
-#cur {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-#cur .ring {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition:
-    background 0.3s,
-    color 0.3s;
-}
-cur {
-  color: #fff;
-} /* رنگ پایه موس سفید */
+  /* موس سفارشی */
+  #cur {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  #cur .ring {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+      background 0.3s,
+      color 0.3s;
+  }
+  cur {
+    color: #fff;
+  } /* رنگ پایه موس سفید */
 
-#cur[data-mode="eye"] .ring,
-#cur[data-mode="left"] .ring,
-#cur[data-mode="right"] .ring {
-  background: #fca311;
-  color: #0f1720;
-}
+  #cur[data-mode="eye"] .ring,
+  #cur[data-mode="left"] .ring,
+  #cur[data-mode="right"] .ring {
+    background: #fca311;
+    color: #0f1720;
+  }
 
-#cur .label {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fff;
-}
-#cur svg {
-  display: none;
-  width: 30px;
-  height: 30px;
-}
-#cur[data-mode="eye"] .i-eye,
-#cur[data-mode="left"] .i-left,
-#cur[data-mode="right"] .i-right {
-  display: block;
-}
+  #cur .label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+  }
+  #cur svg {
+    display: none;
+    width: 30px;
+    height: 30px;
+  }
+  #cur[data-mode="eye"] .i-eye,
+  #cur[data-mode="left"] .i-left,
+  #cur[data-mode="right"] .i-right {
+    display: block;
+  }
 
-/* ===== GAR logo animation ===== */
-.gar-section {
-  display: flex;
-  justify-content: center; /* وسط افقی */
-  align-items: center; /* وسط عمودی */
-  padding: 0;
-  /* حروف از لبهٔ راست صفحه وارد می‌شن */
-}
-.gar-logo {
-  position: relative;
-  width: min(480px, 100%);
-  aspect-ratio: 364 / 196;
-  direction: ltr;
-  flex: none;
-}
-#news {
-  overflow-x: clip;
-}
-.gar-logo .gar-letter {
-  position: absolute;
-  display: block;
-  max-width: none;
-  opacity: 0;
-  transform: translateX(100vw);
-  transition:
-    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 1s ease;
-  will-change: transform, opacity;
-}
-.gar-logo .gar-g {
-  left: 1.923%;
-  top: 0;
-  width: 63.736%;
-  height: 98.98%;
-  transition-delay: 0s;
-}
-.gar-logo .gar-a {
-  left: 28.571%;
-  top: 1.02%;
-  width: 51.923%;
-  height: 97.959%;
-  transition-delay: 0.5s;
-}
-.gar-logo .gar-r {
-  left: 45.055%;
-  top: 0;
-  width: 51.648%;
-  height: 98.98%;
-  transition-delay: 1s;
-}
-.gar-logo.is-visible .gar-letter {
-  opacity: 0.1;
-  transform: none;
-}
-@media (max-width: 767px) {
+  /* ===== GAR logo animation ===== */
   .gar-section {
-    padding: 24px 0 8px;
+    display: flex;
+    justify-content: center; /* وسط افقی */
+    align-items: center; /* وسط عمودی */
+    padding: 0;
+    /* حروف از لبهٔ راست صفحه وارد می‌شن */
   }
-}
-@media (prefers-reduced-motion: reduce) {
+  .gar-logo {
+    position: relative;
+    width: min(480px, 100%);
+    aspect-ratio: 364 / 196;
+    direction: ltr;
+    flex: none;
+  }
+  #news {
+    overflow-x: clip;
+  }
   .gar-logo .gar-letter {
-    transition-duration: 0.01s;
-    transition-delay: 0s !important;
+    position: absolute;
+    display: block;
+    max-width: none;
+    opacity: 0;
+    transform: translateX(100vw);
+    transition:
+      transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1s ease;
+    will-change: transform, opacity;
   }
-}
-/* underline of menu items follows the smaller padding on md/lg */
-@media (max-width: 1799px) {
-  .menu-link::after {
-    left: 0.75rem;
-    right: 0.75rem;
+  .gar-logo .gar-g {
+    left: 1.923%;
+    top: 0;
+    width: 63.736%;
+    height: 98.98%;
+    transition-delay: 0s;
   }
-}
-@media (max-width: 1279px) {
-  .menu-link::after {
-    left: 0.5rem;
-    right: 0.5rem;
+  .gar-logo .gar-a {
+    left: 28.571%;
+    top: 1.02%;
+    width: 51.923%;
+    height: 97.959%;
+    transition-delay: 0.5s;
   }
-}
-@media (max-width: 1023px) {
-  .menu-link::after {
-    left: 0.25rem;
-    right: 0.25rem;
+  .gar-logo .gar-r {
+    left: 45.055%;
+    top: 0;
+    width: 51.648%;
+    height: 98.98%;
+    transition-delay: 1s;
   }
-}
-/* language button: keep "EN" and its arrow on one line */
-#lang > button.menu-link {
-  display: inline-flex;
-  align-items: center;
-}
+  .gar-logo.is-visible .gar-letter {
+    opacity: 0.1;
+    transform: none;
+  }
+  @media (max-width: 767px) {
+    .gar-section {
+      padding: 24px 0 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gar-logo .gar-letter {
+      transition-duration: 0.01s;
+      transition-delay: 0s !important;
+    }
+  }
+  /* underline of menu items follows the smaller padding on md/lg */
+  @media (max-width: 1799px) {
+    .menu-link::after {
+      left: 0.75rem;
+      right: 0.75rem;
+    }
+  }
+  @media (max-width: 1279px) {
+    .menu-link::after {
+      left: 0.5rem;
+      right: 0.5rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .menu-link::after {
+      left: 0.25rem;
+      right: 0.25rem;
+    }
+  }
+  /* language button: keep "EN" and its arrow on one line */
+  #lang > button.menu-link {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 html {
@@ -500,19 +499,4 @@ body {
 .news-swiper {
   --swiper-theme-color: #bc9633;
   --swiper-navigation-size: 24px;
-}
-
-
-#markCanvas {
-  visibility: hidden;
-}
-
-#header::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  height: 100%;
-  border-left: 1px solid red;
-  pointer-events: none;
 }
