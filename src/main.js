@@ -44,20 +44,42 @@ let menuOpen = false,
   scrolled = false;
 const items = $$(".nav-item");
 const anyOpen = () => items.some((i) => i.classList.contains("open"));
+
 function paintHeader() {
-  header.classList.add("bg-transparent", "text-white");
-  header.classList.remove("bg-white", "text-ink");
+  if (window.innerWidth < 1280) {
+    header.classList.add("bg-transparent", "text-white");
+    header.classList.remove("bg-white", "text-ink", "is-solid");
+  } else if (scrolled) {
+  header.classList.add("bg-white", "text-ink", "is-solid");
+  header.classList.remove("bg-transparent", "text-white");
+}else {
+    header.classList.add("bg-transparent", "text-white");
+    header.classList.remove("bg-white", "text-ink", "is-solid");
+  }
 }
+
+// Header state: transparent on mobile
+// Desktop: white when scrolled or a menu is open
+
+const isMobile = window.matchMedia("(max-width: 1279px)").matches;
+
 ScrollTrigger.create({
   start: 0,
   end: "max",
+
   onUpdate(self) {
     scrolled = self.scroll() > 80;
-    header.classList.toggle("is-solid", scrolled); // background + border once scrolled
-    if (scrolled && self.direction === 1) closeAll(); // close menus when scrolling down
 
-    const hide = self.direction === 1 && scrolled && !menuOpen && !anyOpen();
-    // hide fully (header height + its top offset + room for the border/shadow)
+paintHeader();
+
+    if (scrolled && self.direction === 1) closeAll();
+
+    const hide =
+      self.direction === 1 &&
+      scrolled &&
+      !menuOpen &&
+      !anyOpen();
+
     gsap.to(header, {
       y: hide ? -(header.offsetHeight + 48) : 0,
       duration: 0.35,
