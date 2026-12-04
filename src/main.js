@@ -916,7 +916,7 @@ observer.observe(careers);
     function (entries) {
       if (entries[0].isIntersecting) {
         show();
-        observer.disconnect(); // فقط یک بار اجرا می‌شه
+        observer.disconnect(); //   زا فقط یک بار اجرا می‌شه
       }
     },
     { threshold: 0.4 },
