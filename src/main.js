@@ -47,17 +47,18 @@ const anyOpen = () => items.some((i) => i.classList.contains("open"));
 
 function paintHeader() {
   if (window.innerWidth < 1280) {
-    header.classList.add("bg-transparent", "text-white");
-    header.classList.remove("bg-white", "text-ink", "is-solid");
+    header.classList.add("bg-transparent", "text-light");
+    header.classList.remove("bg-white", "text-brand", "is-solid");
   } else if (scrolled) {
-  header.classList.add("bg-white", "text-ink", "is-solid");
-  header.classList.remove("bg-transparent", "text-white");
+  header.classList.add("bg-white", "text-brand", "is-solid");
+  header.classList.remove("bg-transparent", "text-light");
 }else {
-    header.classList.add("bg-transparent", "text-white");
-    header.classList.remove("bg-white", "text-ink", "is-solid");
+    header.classList.add("bg-transparent", "text-light");
+    header.classList.remove("bg-white", "text-brand", "is-solid");
   }
 }
 
+paintHeader();
 // Header state: transparent on mobile
 // Desktop: white when scrolled or a menu is open
 
@@ -70,7 +71,6 @@ ScrollTrigger.create({
   onUpdate(self) {
     scrolled = self.scroll() > 80;
 
-paintHeader();
 
     if (scrolled && self.direction === 1) closeAll();
 
@@ -609,9 +609,9 @@ new Swiper(".news-swiper", {
 (() => {
   const MARK = "G";
   const SPLIT = 0.55; // محل برش G (0 تا 1 از ارتفاع حرف)
-  const BOTTOM_COLOR = "#f0f0f0cc"; // رنگ نیمهٔ پایین
-  const ZOOM = 1.8; // بزرگ‌نمایی ویدیو داخل حرف
-  const MAX_H = 860; // سقف ارتفاع حرف (px) ← برای بزرگ‌تر شدن G بیشترش کن
+  const BOTTOM_COLOR = "#d4d0d0cc"; // رنگ نیمهٔ پایین
+  const ZOOM = 2; // بزرگ‌نمایی ویدیو داخل حرف
+  const MAX_H = 1000; // سقف ارتفاع حرف (px) ← برای بزرگ‌تر شدن G بیشترش کن
   const LINE_OVERLAP = 0.1; // کمتر (حتی منفی) = لبهٔ بالای G بالاتر و حرف بزرگ‌تر
   const HERO_TINT = "rgba(0,0,0,0.6)";
   const BORDER_COLOR = "rgba(240,240,240,0.15)";
@@ -628,8 +628,8 @@ new Swiper(".news-swiper", {
   const TOP_DELAY = 0.3; // ثانیه: تاخیر ظاهر شدن نیمهٔ بالا بعد از لود
   const TOP_DUR = 2.5; // مدت محو شدن نیمهٔ بالا
   const BOTTOM_TRIGGER = 0; // کوچک‌تر = پایین G زودتر شروع می‌شود (نسبت به ارتفاع intro)
-  const BOTTOM_DELAY = 0.4; // ثانیه: مکث بعد از رسیدن به نقطهٔ شروع
-  const BOTTOM_DUR = 1.9; // مدت پرده‌برداری از راست به چپ
+  const BOTTOM_DELAY = 0.2; // ثانیه: مکث بعد از رسیدن به نقطهٔ شروع
+  const BOTTOM_DUR = 1.1; // مدت پرده‌برداری از راست به چپ
 
   const canvas = document.getElementById("markCanvas");
   const out = canvas.getContext("2d");
@@ -916,7 +916,7 @@ observer.observe(careers);
     function (entries) {
       if (entries[0].isIntersecting) {
         show();
-        observer.disconnect(); //   زا فقط یک بار اجرا می‌شه
+        observer.disconnect(); // فقط یک بار اجرا می‌شه
       }
     },
     { threshold: 0.4 },
