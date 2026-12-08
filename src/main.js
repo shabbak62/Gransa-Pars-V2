@@ -47,12 +47,17 @@ const anyOpen = () => items.some((i) => i.classList.contains("open"));
 
 function paintHeader() {
   if (window.innerWidth < 1280) {
+    // Mobile: always transparent
     header.classList.add("bg-transparent", "text-light");
     header.classList.remove("bg-white", "text-brand", "is-solid");
+
   } else if (scrolled) {
-  header.classList.add("bg-white", "text-brand", "is-solid");
-  header.classList.remove("bg-transparent", "text-light");
-}else {
+    // Desktop: white when scrolled or menu is open
+    header.classList.add("bg-white", "text-brand", "is-solid");
+    header.classList.remove("bg-transparent", "text-light");
+
+  } else {
+    // Desktop: transparent at top
     header.classList.add("bg-transparent", "text-light");
     header.classList.remove("bg-white", "text-brand", "is-solid");
   }
@@ -68,25 +73,33 @@ ScrollTrigger.create({
   start: 0,
   end: "max",
 
-  onUpdate(self) {
-    scrolled = self.scroll() > 80;
+onUpdate(self) {
+  const currentScroll = self.scroll();
 
+  if (window.innerWidth >= 1280) {
+    scrolled = currentScroll > 80 && self.direction === -1;
+  } else {
+    scrolled = false;
+  }
 
-    if (scrolled && self.direction === 1) closeAll();
+  paintHeader();
 
-    const hide =
-      self.direction === 1 &&
-      scrolled &&
-      !menuOpen &&
-      !anyOpen();
+  if (self.direction === 1 && currentScroll > 80) closeAll();
 
-    gsap.to(header, {
-      y: hide ? -(header.offsetHeight + 48) : 0,
-      duration: 0.35,
-      ease: "power2.out",
-      overwrite: true,
-    });
-  },
+  const hide =
+    self.direction === 1 &&
+    currentScroll > 80 &&
+    !menuOpen &&
+    !anyOpen();
+
+  gsap.to(header, {
+    y: hide ? -(header.offsetHeight + 48) : 0,
+    duration: 0.35,
+    ease: "power2.out",
+    overwrite: true,
+  });
+},
+
 });
 
 //Desktop mega menu: CLICK to open, one at a time
@@ -911,6 +924,7 @@ observer.observe(careers);
     show();
     return;
   }
+
   var observer = new IntersectionObserver(
     function (entries) {
       if (entries[0].isIntersecting) {
