@@ -911,7 +911,6 @@ observer.observe(careers);
     show();
     return;
   }
-
   var observer = new IntersectionObserver(
     function (entries) {
       if (entries[0].isIntersecting) {
