@@ -15,7 +15,60 @@
   --color-brand: #0a5a61;
   --color-gold: #d9a722;
   --color-ink: #0f1720;
+  --color-light:#C3C6C6;
 }
+/* Aktiv Grotesk - Hair */
+@font-face {
+  font-family: "Aktiv Grotesk";
+  src: url("./fonts/AktivGroteskCorp-Hair.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aktiv Grotesk - Light */
+@font-face {
+  font-family: "Aktiv Grotesk";
+  src: url("./fonts/AktivGroteskCorp-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aktiv Grotesk - Regular */
+@font-face {
+  font-family: "Aktiv Grotesk";
+  src: url("./fonts/AktivGroteskCorp-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aktiv Grotesk - Medium */
+@font-face {
+  font-family: "Aktiv Grotesk";
+  src: url("./fonts/AktivGroteskCorp-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Aktiv Grotesk - Bold */
+@font-face {
+  font-family: "Aktiv Grotesk";
+  src: url("./fonts/AktivGroteskCorp-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Aktiv Grotesk", sans-serif;
+}
+
 
 @layer components {
   /* Image placeholder: replace with real <img> or background-image */
@@ -487,12 +540,6 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-body {
-  font-family: "Figtree", sans-serif;
-}
 
 .careers-reveal {
   opacity: 0;
